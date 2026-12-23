@@ -1,0 +1,20 @@
+contrast,ss,estimate,lo,hi,unit
+bc_dagger - bc_matched,SS5,0.026,0.006,0.048,success rate
+bc_dagger - bc_matched,SS6,0.059,0.023,0.097,success rate
+bc_dart - bc,SS5,0.036,0.017,0.058,success rate
+bc_dart - bc,SS6,0.081,0.046,0.119,success rate
+bc_dart without seed 0 - bc,SS5,0.0355,0.01625,0.057,success rate
+bc_dart without seed 0 - bc,SS6,0.07975,0.0435,0.119,success rate
+perception gap: bc_state - bc,SS6,0.095,0.061,0.133,success rate
+imitation gap: teacher - bc_state,SS6,0.001,-0.011,0.014,success rate
+perception gap - imitation gap,SS6,0.094,0.056,0.135,success rate
+modular - teacher,SS5,-0.119,-0.163,-0.08,success rate
+modular - teacher,SS6,-0.176,-0.22,-0.132975,success rate
+"dp, Ta = 1 - Ta = 8",SS6,0.474,0.41,0.538,success rate
+"bc_dagger, delayed by 1 step - synchronous",SS4,-0.129,-0.161,-0.098,success rate
+"bc_dagger, delayed by 1 step - synchronous",SS5,-0.219,-0.271,-0.169,success rate
+"bc_dagger, delayed by 1 step - synchronous",SS6,-0.242,-0.293,-0.192,success rate
+"dp, delayed by 6 steps - synchronous",SS4,-0.194,-0.25,-0.139,success rate
+"dp, delayed by 6 steps - synchronous",SS5,-0.159,-0.215,-0.105,success rate
+"dp, delayed by 6 steps - synchronous",SS6,-0.15,-0.212,-0.093,success rate
+"bc_mix - dp_mix, W1 distance of touchdown times to the demonstrators'",SS4,0.0877736,-0.100141,0.263002,s

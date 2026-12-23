@@ -1,0 +1,20 @@
+arm,runs,steps,gpu_hours_per_run
+bc,5,30000,0.79
+bc_dart,5,30000,0.80
+bc_dart (sigma trials),3,30000,0.79
+bc_matched,5,50000,1.39
+bc_state,5,30000,0.04
+bc_dagger,5,50000,1.42
+dp,5,100000,2.20
+modular,5,30000,0.77
+bc_mix,3,30000,0.78
+bc_pid,3,30000,0.76
+bc_n100,3,30000,0.76
+bc_n300,3,30000,0.75
+bc_minus_last_action,3,30000,0.75
+bc_plus_clock,3,30000,0.76
+dp_mix,3,100000,2.17
+dp_pid,3,100000,2.24
+dp_n100,3,100000,2.28
+dp_n300,3,100000,2.23
+dp_minus_last_action,3,100000,2.21

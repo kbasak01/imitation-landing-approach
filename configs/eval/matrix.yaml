@@ -1,0 +1,23 @@
+# Evaluation matrix. The episode lists come from rl-land-on-moving-deck, 200 episodes per cell.
+bootstrap_seed: 20261023
+replicates: {iqm_ci: 2000, paired: 10000}
+lists_all: [static, id, unseen_seastate, unseen_heading, unseen_vessel]
+core_arms:
+  - {arm: bc_state,   seeds: 5, lists: all}
+  - {arm: bc,         seeds: 5, lists: all}
+  - {arm: bc_matched, seeds: 5, lists: all}
+  - {arm: bc_dart,    seeds: 5, lists: all}
+  - {arm: bc_dagger,  seeds: 5, lists: all}
+  - {arm: dp,         seeds: 5, lists: all}      # Ta = 8, K = 10
+  - {arm: modular,    seeds: 5, lists: all}
+sweeps:
+  dp_Ta: {arm: dp, Ta: [1, 2, 4, 8, 12], ensembling: [false, true], lists: {id: [SS4, SS5, SS6]}}
+  dp_K: {arm: dp, K: [1, 2, 5, 10, 25, 100], lists: {id: [SS5]}}
+appearance_shift: {arms: [bc_dagger, dp, modular], lists: {id: [SS5, SS6]}}
+ablations:
+  arms: [bc_pid, dp_pid, bc_mix, dp_mix, bc_n100, bc_n300, dp_n100, dp_n300,
+         bc_minus_last_action, dp_minus_last_action, bc_plus_clock]
+  seeds: 3
+  lists: {id: [SS4, SS5, SS6]}
+# The measured p99 latency as a delay of d control steps (results/latency/delay.json).
+latency_arm: {arms: [bc_dagger, dp], lists: {id: [SS4, SS5, SS6]}}
