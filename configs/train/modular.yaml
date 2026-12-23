@@ -1,0 +1,5 @@
+# Image -> privileged state estimate (11-d) -> frozen teacher. The teacher gets the true clock.
+arm: modular
+base: bc.yaml
+estimator_head: {hidden: [256, 256], out_fields: [rel_position, rel_velocity, deck_normal, rel_tilt, height]}
+loss: {name: huber, delta: 1.0}   # on targets normalised by the training mean and std

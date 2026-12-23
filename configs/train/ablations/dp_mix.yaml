@@ -1,0 +1,4 @@
+arm: dp_mix
+base: ../dp.yaml
+data: {collection: mix_1000, first_n: 1000}
+seeds: [0, 1, 2]

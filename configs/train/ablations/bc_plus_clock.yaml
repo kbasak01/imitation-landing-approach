@@ -1,0 +1,4 @@
+arm: bc_plus_clock
+base: ../bc.yaml
+obs_variant: plus_clock
+seeds: [0, 1, 2]

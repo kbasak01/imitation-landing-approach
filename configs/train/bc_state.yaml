@@ -1,0 +1,14 @@
+# The teacher's full 25-d observation instead of images: separates imitation from perception.
+arm: bc_state
+data: {collection: ppo_2000, first_n: 1000, input: teacher_obs}
+success_filter: true
+input_norm: train_mean_std
+model: {hidden: [256, 256], out: 3, activation: tanh}
+loss: mse
+optim: {name: adamw, lr: 3.0e-4, weight_decay: 1.0e-4, schedule: cosine, warmup_steps: 500}
+steps: 30000
+batch_size: 256
+precision: fp32
+ema: 0.999
+checkpoint_every: 5000
+seeds: [0, 1, 2, 3, 4]

@@ -1,0 +1,4 @@
+arm: bc_minus_last_action
+base: ../bc.yaml
+obs_variant: minus_last_action
+seeds: [0, 1, 2]

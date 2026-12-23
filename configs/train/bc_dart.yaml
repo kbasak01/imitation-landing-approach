@@ -1,0 +1,7 @@
+# bc on demonstrations with action noise. sigma was chosen on the select episodes from
+# {0.05, 0.10, 0.20} with seed 0. Failures come from the injected noise and the labels are clean, so nothing
+# is filtered.
+arm: bc_dart
+base: bc.yaml
+data: {collection: dart, sigma: 0.10, first_n: 1000}
+success_filter: false

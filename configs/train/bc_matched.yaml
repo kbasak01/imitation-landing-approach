@@ -1,0 +1,6 @@
+# Data-matched control for bc_dagger: the same schedule, with teacher demonstrations instead of
+# on-policy rollouts. Iteration 0 is the bc run of the same seed.
+arm: bc_matched
+base: bc.yaml
+data: {collection: ppo_2000, first_n: 2000}
+schedule: {iterations: 5, add_episodes_per_iteration: 200, first_added: 1000, steps_per_iteration: 10000, warmup_steps: 500}

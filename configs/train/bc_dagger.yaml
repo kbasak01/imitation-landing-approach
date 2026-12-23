@@ -1,0 +1,6 @@
+# Iteration 0 is the bc run of the same seed. Each of the 5 iterations in configs/data/demos.yaml
+# (key dagger) flies 200 episodes with the previous iteration's EMA weights, labels them with the
+# teacher and trains 10 000 warm-started steps on the aggregate. Rollouts are never filtered.
+arm: bc_dagger
+base: bc.yaml
+dagger: {warmup_steps: 500}

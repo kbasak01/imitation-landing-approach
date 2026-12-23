@@ -1,0 +1,4 @@
+arm: bc_n300
+base: ../bc.yaml
+data: {collection: ppo_2000, first_n: 300}
+seeds: [0, 1, 2]
