@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+/artifacts/
+/data/
+/weights/
+configs/paths.local.yaml

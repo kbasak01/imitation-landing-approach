@@ -1,0 +1,6 @@
+# Relative paths are resolved against the repository root.
+# Put local overrides in configs/paths.local.yaml (same keys, gitignored).
+teacher_run: external/rl-land-on-moving-deck/artifacts/runs/ppo/0   # final/model.zip and final/vecnormalize.pkl
+data_root: data              # demonstrations and DAgger rollouts (HDF5)
+runs_root: artifacts/runs    # training runs and checkpoints
+weights: weights             # <arm>_s<seed>.pt: released, or written by select_checkpoints.py

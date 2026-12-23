@@ -1,0 +1,22 @@
+# Which fields of the simulator's 25-d observation each network receives, selected by name.
+# Every field appears in exactly one of the three lists.
+student_proprio:            # what a vision student receives besides images, in this order
+  - attitude                # 3, rad, world (roll, pitch, yaw)
+  - body_rates              # 3, rad/s, world axes (PyBullet angular velocity)
+  - velocity                # 3, m/s model scale, drone-yaw frame
+  - last_action             # 3, normalised, world
+  - in_contact              # 1, {0, 1}
+privileged:                 # never a student input; the target of the modular estimator
+  - rel_position            # 3, m model scale, drone-yaw frame
+  - rel_velocity            # 3, m/s model scale, drone-yaw frame
+  - deck_normal             # 3, unit vector, drone-yaw frame
+  - rel_tilt                # 1, rad
+  - height                  # 1, m model scale, along the deck normal
+teacher_only:
+  - time_fraction           # 1, episode clock; a student input only in bc_plus_clock. modular passes
+                            # it to its teacher
+frames:
+  n_obs_steps: 2            # images and proprioception at t-1 and t; the first step is repeated
+ablations:
+  minus_last_action: {remove: [last_action]}
+  plus_clock: {add: [time_fraction]}

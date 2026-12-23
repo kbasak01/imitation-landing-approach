@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "imitation-landing-approach"
+version = "1.0.0"
+description = "Vision-based imitation learning for quadrotor landing on a heaving ship deck (simulation)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "K. Basak" }]
+# torch, numpy, pybullet, onnxruntime and matplotlib are pinned by external/rl-land-on-moving-deck,
+# which is installed first (see README).
+dependencies = [
+  "torchvision==0.28.0",
+  "diffusers==0.41.0",
+  "h5py==3.16.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ila = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "scripts"]
+extend-exclude = ["external"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RET", "ARG", "PTH"]
