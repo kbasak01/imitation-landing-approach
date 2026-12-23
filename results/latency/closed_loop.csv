@@ -1,0 +1,11 @@
+arm,provider,n,flips,success,outcomes,pass
+bc_dagger,torch_cpu_fp32,150,0,149,hard_landing=1;success=149,True
+bc_dagger,ort_cpu_fp32,150,2,149,hard_landing=1;success=149,True
+bc_dagger,ort_cuda_fp32,150,2,149,hard_landing=1;success=149,True
+bc_dagger,torch_cuda_fp32,150,0,149,hard_landing=1;success=149,True
+bc_dagger,ort_trt_fp32,150,2,149,hard_landing=1;success=149,True
+dp,torch_cpu_fp32,150,0,63,bounce=6;hard_landing=10;off_pad=71;success=63,True
+dp,ort_cpu_fp32,150,33,67,bounce=4;hard_landing=10;off_pad=69;success=67,False
+dp,ort_cuda_fp32,150,44,58,bounce=6;hard_landing=16;off_pad=70;success=58,False
+dp,torch_cuda_fp32,150,32,61,bounce=6;crash=1;hard_landing=11;off_pad=71;success=61,False
+dp,ort_trt_fp32,150,46,58,bounce=10;hard_landing=9;off_pad=73;success=58,False

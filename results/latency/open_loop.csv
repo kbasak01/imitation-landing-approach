@@ -1,0 +1,13 @@
+arm,provider,n_inputs,max_abs_difference,bound,pass
+bc_dagger,ort_cpu_fp32,1000,3.04356e-06,0.0001,True
+dp,ort_cpu_fp32,1000,2.95639e-05,0.0001,True
+bc_dagger,ort_cuda_fp32,1000,1.87755e-06,0.0001,True
+dp,ort_cuda_fp32,1000,2.86102e-05,0.0001,True
+bc_dagger,torch_cuda_fp32,1000,1.66893e-06,0.0001,True
+dp,torch_cuda_fp32,1000,2.91467e-05,0.0001,True
+bc_dagger,ort_trt_fp16,1000,0.000965357,0.0001,False
+dp,ort_trt_fp16,1000,0.0637883,0.0001,False
+bc_dagger,ort_trt_fp32,1000,1.87755e-06,0.0001,True
+dp,ort_trt_fp32,1000,2.90871e-05,0.0001,True
+bc_dagger,ort_cuda_fp16,1000,0.00124061,0.0001,False
+dp,ort_cuda_fp16,1000,0.0644811,0.0001,False

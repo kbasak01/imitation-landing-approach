@@ -1,0 +1,21 @@
+# ONNX export, parity against torch fp32 on the CPU, and latency of bc_dagger and dp (seed 0).
+# One 30 Hz control step is 33.333 ms at model scale.
+arms:
+  bc_dagger: {seed: 0}
+  dp: {seed: 0, Ta: 8, K: 10}
+opset: 17
+precisions: [fp32, fp16]        # fp16 graphs keep fp32 inputs and outputs
+inputs: {n: 1000, draw_seed: 20261023, noise_episode_key: -100}   # windows of the select episodes
+parity:
+  eps_max_abs: 1.0e-4           # dp: per-step noise prediction
+  action_max_abs: 1.0e-4        # bc_dagger: action
+  closed_loop_max_flips: 3      # outcome changes over the 150 select episodes
+providers: [torch_cpu_fp32, ort_cpu_fp32, ort_cuda_fp32, torch_cuda_fp32, ort_trt_fp16, ort_trt_fp32, ort_cuda_fp16]
+unscored: [ort_trt_fp32, ort_cuda_fp16]   # measured, but never used to choose the delay
+closed_loop: {workers_cpu: 24, workers_gpu: 6, chunk: 10}
+latency:
+  warmup_iters: 200
+  timed_iters: 2000
+  threads: 1
+  k_loop: [1, 5, 10, 25]
+control_period_ms: 33.333       # delay d = ceil(p99 / control_period_ms)

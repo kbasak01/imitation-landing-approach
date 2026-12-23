@@ -1,0 +1,17 @@
+{
+  "control_period_ms": 33.333,
+  "arms": {
+    "bc_dagger": {
+      "d": 1,
+      "provider": "torch_cuda_fp32",
+      "p99_ms": 4.3237,
+      "fallback": false
+    },
+    "dp": {
+      "d": 6,
+      "provider": "torch_cpu_fp32",
+      "p99_ms": 181.334,
+      "fallback": true
+    }
+  }
+}
